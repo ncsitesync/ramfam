@@ -742,6 +742,9 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
   /* desktop: current page keeps its gold underline */
   .main-nav a[aria-current]{color:var(--charcoal-deep);font-weight:600}
   .main-nav a[aria-current]::after{transform:scaleX(1)}
+  /* on the contact page the header "Contact Us" button turns gold */
+  .header-actions .btn[aria-current="page"]{background:var(--gold);border-color:var(--gold);color:var(--charcoal-deep)}
+  .header-actions .btn[aria-current="page"]:hover{background:var(--gold-hover);border-color:var(--gold-hover)}
   /* Services dropdown: opens on hover or keyboard focus, closes with Esc */
   .nav-dd{position:relative}
   .nav-caret{width:14px;height:14px;margin-left:4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
@@ -828,7 +831,7 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
       <a class="header-phone" href="tel:+19103857680" data-phone-link><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-phone-text>(910) 385-7680</span></a>
       <a class="icon-btn" href="#facebook" data-facebook-link aria-label="RamFam Builders on Facebook" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
       <a class="icon-btn" href="https://www.instagram.com/ramfambuilders/" data-instagram-link aria-label="RamFam Builders on Instagram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
-      <a class="btn btn--charcoal btn--sm" href="index.html#contact">Contact Us</a>
+      <a class="btn btn--charcoal btn--sm" href="contact.html">Contact Us</a>
     </div>
 
     <div class="header-mobile">
@@ -861,10 +864,10 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
       <li><a href="gallery.html">See Our Work</a></li>
       <li><a href="story.html">Our Story</a></li>
       <li><a href="reviews.html">Reviews</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
-  <a class="btn btn--gold" href="index.html#contact">Get a Free Estimate</a>
+  <a class="btn btn--gold" href="contact.html">Get a Free Estimate</a>
   <a class="btn btn--ghost" href="tel:+19103857680" data-phone-link><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call <span data-phone-text>(910) 385-7680</span></a>
   <p class="menu-meta">Family owned · Licensed &amp; insured · Serving <span data-area-text>Eastern North Carolina</span></p>
 </div>
@@ -899,7 +902,7 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
       <h2 id="overview-title">Concrete that's built to last</h2>
       <p class="lead">Good concrete comes down to what happens before the pour: solid base prep, proper forms, reinforcement, and the right mix. We take the time to get those right, so your driveway, patio, or slab looks good and holds up for decades.</p>
       <p>We pour concrete for our own custom homes and for homeowners across Eastern North Carolina, from new driveways and walkways to patios, garage and shop slabs, and house foundations.</p>
-      <a class="btn btn--gold" href="index.html?service=Concrete#contact">Get a Quote</a>
+      <a class="btn btn--gold" href="contact.html?service=Concrete">Get a Quote</a>
     </div>
   </div>
 </section>
@@ -963,7 +966,7 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
     <h2 id="cta-title">Ready for new concrete?</h2>
     <p>Tell us about your project and we'll get back to you with a free, no-pressure estimate.</p>
     <div class="cta-actions">
-      <a class="btn btn--gold" href="index.html?service=Concrete#contact">Get a Quote</a>
+      <a class="btn btn--gold" href="contact.html?service=Concrete">Get a Quote</a>
       <a class="cta-phone" href="tel:+19103857680" data-phone-link><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-phone-text>(910) 385-7680</span></a>
     </div>
   </div>
@@ -995,7 +998,7 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
           <li><a href="gallery.html">See Our Work</a></li>
           <li><a href="story.html">Our Story</a></li>
           <li><a href="reviews.html">Reviews</a></li>
-          <li><a href="index.html#contact">Free Estimate</a></li>
+          <li><a href="contact.html">Free Estimate</a></li>
         </ul>
       </nav>
       <div>

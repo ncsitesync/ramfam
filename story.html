@@ -678,9 +678,10 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
 /* license line under the About stats */
 .license-badge{display:flex;align-items:center;gap:8px;margin:0 0 var(--s-5);font-size:.86rem;font-weight:600;color:var(--charcoal)}
 .license-badge svg{width:18px;height:18px;color:var(--gold-text);flex:none}
-/* Meet the Builder (Our Story): role line, signature, small highlight row */
+/* Meet the Builder (Our Story): headshot, signature, small highlight row */
+/* headshot: cover-cropped to the frame; 50% 22% keeps his face in view at every crop (phone 4:3 band, tall desktop frame) */
+.builder-photo img{object-fit:cover;object-position:50% 22%}
 /* (.split prefix so the ≥1024px ".split p" font size doesn't override these) */
-.split .builder-role{margin:-.15em 0 var(--s-5);font-size:.78rem;font-weight:600;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .split .builder-sign{margin:.1em 0 0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.75rem;line-height:1.1;color:var(--gold-text)}
 .builder-points{display:flex;flex-direction:column;gap:10px;list-style:none;margin:var(--s-5) 0 var(--s-4);padding:var(--s-4) 0 0;border-top:1px solid var(--line);font-size:.86rem;font-weight:600;line-height:1.3;color:var(--charcoal)}
 .builder-points li{display:flex;align-items:center;gap:7px;white-space:nowrap}
@@ -705,6 +706,9 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
   /* desktop: current page keeps its gold underline */
   .main-nav a[aria-current]{color:var(--charcoal-deep);font-weight:600}
   .main-nav a[aria-current]::after{transform:scaleX(1)}
+  /* on the contact page the header "Contact Us" button turns gold */
+  .header-actions .btn[aria-current="page"]{background:var(--gold);border-color:var(--gold);color:var(--charcoal-deep)}
+  .header-actions .btn[aria-current="page"]:hover{background:var(--gold-hover);border-color:var(--gold-hover)}
   /* Services dropdown: opens on hover or keyboard focus, closes with Esc */
   .nav-dd{position:relative}
   .nav-caret{width:14px;height:14px;margin-left:4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
@@ -791,7 +795,7 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
       <a class="header-phone" href="tel:+19103857680" data-phone-link><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-phone-text>(910) 385-7680</span></a>
       <a class="icon-btn" href="#facebook" data-facebook-link aria-label="RamFam Builders on Facebook" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
       <a class="icon-btn" href="https://www.instagram.com/ramfambuilders/" data-instagram-link aria-label="RamFam Builders on Instagram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
-      <a class="btn btn--charcoal btn--sm" href="index.html#contact">Contact Us</a>
+      <a class="btn btn--charcoal btn--sm" href="contact.html">Contact Us</a>
     </div>
 
     <div class="header-mobile">
@@ -824,10 +828,10 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
       <li><a href="gallery.html">See Our Work</a></li>
       <li><a href="story.html" aria-current="page">Our Story</a></li>
       <li><a href="reviews.html">Reviews</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
-  <a class="btn btn--gold" href="index.html#contact">Get a Free Estimate</a>
+  <a class="btn btn--gold" href="contact.html">Get a Free Estimate</a>
   <a class="btn btn--ghost" href="tel:+19103857680" data-phone-link><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call <span data-phone-text>(910) 385-7680</span></a>
   <p class="menu-meta">Family owned · Licensed &amp; insured · Serving <span data-area-text>Eastern North Carolina</span></p>
 </div>
@@ -847,20 +851,18 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
 </section>
 
 <!-- ================= MEET THE BUILDER ================= -->
-<section class="section" id="story" aria-labelledby="story-title">
+<section class="section" id="story" aria-label="Meet Eddie Ramirez, owner of RamFam Builders">
   <div class="wrap split split--flip">
-    <div class="split-media framed" data-reveal="right">
-      <!-- Eddie photo here: swap this job site photo for a photo of Eddie (keep the width/height attributes in sync and update the alt text) -->
+    <div class="split-media framed builder-photo" data-reveal="right">
+      <!-- Headshot: images/team/eddie-ramirez.* (900px; original in _originals/eddieheadshot.jpeg).
+           Cropped with object-fit: cover; object-position in .builder-photo img keeps his face in frame. -->
       <picture>
-        <source type="image/webp" srcset="images/gallery/septic-02-full.webp">
-        <img src="images/gallery/septic-02-full.jpg" loading="lazy" decoding="async" width="1200" height="1600"
-             alt="RamFam Builders crew member on a job site as a boom truck delivers a precast concrete septic tank to a fresh excavation">
+        <source type="image/webp" srcset="images/team/eddie-ramirez.webp">
+        <img src="images/team/eddie-ramirez.jpg" decoding="async" width="900" height="1002"
+             alt="Eddie Ramirez, owner of RamFam Builders">
       </picture>
     </div>
-    <div data-reveal="left">
-      <p class="eyebrow">Meet the Builder</p>
-      <h2 id="story-title">Robert &ldquo;Eddie&rdquo; Ramirez</h2>
-      <p class="builder-role">Owner · RamFam Builders · Eastern NC</p>
+    <div class="builder-text" data-reveal="left">
       <p class="lead">Eddie has spent 18 years building across Eastern North Carolina, including his time with Goldsboro Builders. Years on real jobsites taught him the products, the methods, and how to solve problems before they cost a homeowner time or money.</p>
       <p>He's still learning: new materials, better methods, current codes. RamFam is a family business, and every custom home, concrete slab, and septic system gets built the way Eddie would build it for his own.</p>
       <p class="builder-sign" aria-hidden="true">Eddie Ramirez</p>
@@ -870,7 +872,7 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
         <li><svg aria-hidden="true"><use href="#i-book"/></svg>Always learning</li>
       </ul>
       <p class="license-badge builder-license"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>NC Licensed General Contractor #104768</span></p>
-      <a class="btn btn--dark" href="index.html#contact">Work With Our Family</a>
+      <a class="btn btn--dark" href="contact.html">Work With Our Family</a>
     </div>
   </div>
 </section>
@@ -901,7 +903,7 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
           <li><a href="gallery.html">See Our Work</a></li>
           <li><a href="story.html" aria-current="page">Our Story</a></li>
           <li><a href="reviews.html">Reviews</a></li>
-          <li><a href="index.html#contact">Free Estimate</a></li>
+          <li><a href="contact.html">Free Estimate</a></li>
         </ul>
       </nav>
       <div>

@@ -34,13 +34,14 @@ const PAGES = {
   "gallery.html":  { current: "gallery" },
   "story.html":    { current: "story" },
   "reviews.html":  { current: "reviews" },
+  "contact.html":  { current: "contact" },
   "privacy.html":  { current: null },
 };
 SERVICES.forEach(s => { PAGES[svcFile(s)] = { current: "services", service: s.slug }; });
 
 function build(file, cfg) {
   const home = file === "index.html";
-  const contact = home ? "#contact" : "index.html#contact";
+  const contact = "contact.html";   // the estimate form lives on its own page
   const cur = key => (cfg.current === key ? ' aria-current="page"' : "");
   // the Services parent is "current" on services.html (the page itself) and on each service page (a section of it)
   const svcParentCur = cfg.current === "services" ? (cfg.service ? ' aria-current="true"' : ' aria-current="page"') : "";
@@ -85,7 +86,7 @@ ${SERVICES.map(s => `            <li><a href="${svcFile(s)}"${svcCur(s)}>${s.nam
       <li><a href="gallery.html"${cur("gallery")}>See Our Work</a></li>
       <li><a href="story.html"${cur("story")}>Our Story</a></li>
       <li><a href="reviews.html"${cur("reviews")}>Reviews</a></li>
-      <li><a href="${contact}">Contact</a></li>
+      <li><a href="${contact}"${cur("contact")}>Contact</a></li>
     </ul>
   </nav>`;
 
@@ -99,7 +100,7 @@ ${SERVICES.map(s => `            <li><a href="${svcFile(s)}"${svcCur(s)}>${s.nam
           <li><a href="gallery.html"${cur("gallery")}>See Our Work</a></li>
           <li><a href="story.html"${cur("story")}>Our Story</a></li>
           <li><a href="reviews.html"${cur("reviews")}>Reviews</a></li>
-          <li><a href="${contact}">Free Estimate</a></li>
+          <li><a href="${contact}"${cur("contact")}>Free Estimate</a></li>
         </ul>
       </nav>
       <div>
@@ -109,7 +110,7 @@ ${SERVICES.map(s => `          <li><a href="${svcFile(s)}"${svcCur(s)}>${s.name}
         </ul>
       </div>`;
 
-  return { mainNav, mobileNav, footerNav, contact };
+  return { mainNav, mobileNav, footerNav, contact, contactCur: cur("contact") };
 }
 
 const CSS = `/* ===== NAV DROPDOWN (synced by tools/sync-nav.js; edit it there) ===== */
@@ -130,6 +131,9 @@ const CSS = `/* ===== NAV DROPDOWN (synced by tools/sync-nav.js; edit it there) 
   /* desktop: current page keeps its gold underline */
   .main-nav a[aria-current]{color:var(--charcoal-deep);font-weight:600}
   .main-nav a[aria-current]::after{transform:scaleX(1)}
+  /* on the contact page the header "Contact Us" button turns gold */
+  .header-actions .btn[aria-current="page"]{background:var(--gold);border-color:var(--gold);color:var(--charcoal-deep)}
+  .header-actions .btn[aria-current="page"]:hover{background:var(--gold-hover);border-color:var(--gold-hover)}
   /* Services dropdown: opens on hover or keyboard focus, closes with Esc */
   .nav-dd{position:relative}
   .nav-caret{width:14px;height:14px;margin-left:4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
@@ -201,21 +205,24 @@ let changed = 0;
 for (const [file, cfg] of Object.entries(PAGES)) {
   const p = path.join(ROOT, file);
   if (!fs.existsSync(p)) { console.warn("skip (missing): " + file); continue; }
-  let s = fs.readFileSync(p, "utf8");
+  // work in LF, write back in the file's own line endings (the pages are CRLF on Windows checkouts)
+  const raw = fs.readFileSync(p, "utf8"), crlf = raw.includes("\r\n");
+  let s = raw.replace(/\r\n/g, "\n");
   const before = s;
   const b = build(file, cfg);
   s = replaceOnce(s, /<nav class="main-nav" aria-label="Primary">[\s\S]*?<\/nav>/, b.mainNav, "main nav", file);
   s = replaceOnce(s, /<nav aria-label="Mobile">[\s\S]*?<\/nav>/, b.mobileNav, "mobile nav", file);
   s = replaceOnce(s, /<nav aria-label="Footer">[\s\S]*?<\/nav>\s*<div>\s*<h3>Services<\/h3>[\s\S]*?<\/div>/, b.footerNav, "footer links", file);
-  // header + phone-menu quote buttons point at the form
-  s = s.replace(/(<a class="btn btn--charcoal btn--sm" href=")[^"]*(">Contact Us<\/a>)/, `$1${b.contact}$2`);
+  // header + phone-menu quote buttons point at the form (on contact.html "Contact Us" is marked current)
+  s = s.replace(/<a class="btn btn--charcoal btn--sm" href="[^"]*"(?: aria-current="page")?>Contact Us<\/a>/,
+                `<a class="btn btn--charcoal btn--sm" href="${b.contact}"${b.contactCur}>Contact Us</a>`);
   s = s.replace(/(<a class="btn btn--gold" href=")[^"]*(">Get a Free Estimate<\/a>\s*<a class="btn btn--ghost")/, `$1${b.contact}$2`);
-  // css + js blocks
-  s = s.replace(/\/\* ===== NAV DROPDOWN[\s\S]*?\/\* ===== END NAV DROPDOWN ===== \*\/\n/, "");
+  // css + js blocks (every old copy is removed, then one fresh copy is added)
+  s = s.replace(/\/\* ===== NAV DROPDOWN[\s\S]*?\/\* ===== END NAV DROPDOWN ===== \*\/\n/g, "");
   s = replaceOnce(s, /<\/style>/, CSS + "</style>", "</style>", file);
-  s = s.replace(/<!-- NAV DROPDOWN[\s\S]*?<!-- END NAV DROPDOWN -->\n/, "");
+  s = s.replace(/<!-- NAV DROPDOWN[\s\S]*?<!-- END NAV DROPDOWN -->\n/g, "");
   s = replaceOnce(s, /<\/body>/, JS + "</body>", "</body>", file);
-  if (s !== before) { fs.writeFileSync(p, s); changed++; console.log("updated " + file); }
+  if (s !== before) { fs.writeFileSync(p, crlf ? s.replace(/\n/g, "\r\n") : s); changed++; console.log("updated " + file); }
   else console.log("unchanged " + file);
 }
 console.log(changed + " page(s) updated");

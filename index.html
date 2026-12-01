@@ -4,7 +4,7 @@
 <!--
   RAMFAM BUILDERS: QUICK-EDIT GUIDE
   ---------------------------------
-  1. Business info (phone, email, service area, socials, Google review link, form endpoint):
+  1. Business info (phone, email, service area, socials, Google review link):
      edit SITE_CONFIG at the top of the <script> near the bottom of this file.
      It updates every phone/email link, social icon, review button and the JSON-LD schema.
   2. Project photos: edit photos.js (shared with gallery.html). Photos marked featured
@@ -138,10 +138,6 @@ p{margin:0 0 1em}
 .btn--ghost{color:#fff;border-color:rgba(255,255,255,.8);background:transparent}
 .btn--ghost:hover{background:#fff;color:var(--charcoal)}
 .btn--sm{min-height:44px;padding:10px 20px;font-size:.92rem;width:auto}
-.link-arrow{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:var(--charcoal);text-decoration:none}
-.link-arrow span{border-bottom:2px solid var(--gold);padding-bottom:2px}
-.link-arrow svg{width:18px;height:18px;transition:transform .2s}
-.link-arrow:hover svg{transform:translateX(4px)}
 .icon{width:20px;height:20px;flex:none}
 @media (min-width:600px){ .btn{width:auto} }
 
@@ -278,120 +274,6 @@ p{margin:0 0 1em}
 .cta-phone svg{width:20px;height:20px;color:var(--gold)}
 .cta-phone:hover{color:var(--gold-light)}
 
-/* ================= CONTACT ================= */
-.contact-grid{display:grid;gap:var(--s-7)}
-.contact-list{list-style:none;padding:0;margin:var(--s-6) 0 0}
-.contact-list li{display:flex;gap:var(--s-4);align-items:flex-start;padding:var(--s-4) 0;border-top:1px solid var(--line)}
-.contact-list li > svg{color:var(--gold-text);margin-top:4px}
-.contact-list small{display:block;color:var(--muted);font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;margin-bottom:2px}
-.contact-list a{font-weight:600;text-decoration:none;font-size:1.05rem}
-.contact-list a:hover{color:var(--gold-text)}
-.form-card{background:#fff;border-radius:var(--radius);padding:var(--s-6) var(--s-5);box-shadow:var(--shadow);border:1px solid var(--line)}
-.form-card h3{margin-bottom:var(--s-1)}
-.form-card > p{color:var(--muted);font-size:.95rem;margin-bottom:var(--s-5)}
-.form-row{display:grid;gap:0 var(--s-4)}
-.field{margin-bottom:var(--s-4)}
-.field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
-.field .req{color:#A0341F}
-.field .opt{color:var(--muted);font-weight:400}
-.field input,.field select,.field textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:#fff;border:1px solid #CBC3B7;border-radius:var(--radius-sm);padding:13px 14px;min-height:52px;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
-.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%232E2B28' stroke-width='1.6' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
-.field textarea{min-height:140px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--charcoal);box-shadow:0 0 0 3px rgba(201,162,74,.45)}
-.field.invalid input,.field.invalid select{border-color:#A0341F}
-.error{display:none;color:#A0341F;font-size:.85rem;margin:6px 0 0}
-.field.invalid .error{display:block}
-.form-card .btn{width:100%}
-.form-note{font-size:.84rem;color:var(--muted);margin:var(--s-3) 0 0;text-align:center}
-.form-note.is-error{color:#A0341F;font-weight:600}
-.form-legal{font-size:.8rem;color:var(--muted);margin:6px 0 0;text-align:center}
-.form-legal a{color:var(--charcoal);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:2px}
-.form-legal a:hover{color:var(--gold-text)}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-
-/* ---- Multi-step estimate form (one step visible at a time) ---- */
-.est-head > p{color:var(--muted);font-size:.95rem;margin:0 0 var(--s-4)}
-.est-progress{margin:0 0 var(--s-5)}
-.est-progress-text{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.est-progress-text #est-step-label{color:var(--gold-text)}
-.est-bar{height:4px;border-radius:2px;background:#EEE8DE;overflow:hidden}
-.est-bar span{display:block;height:100%;background:var(--gold);transform:scaleX(.25);transform-origin:left;transition:transform .25s ease}
-.est-step[hidden],.est-q[hidden]{display:none}
-.est-step.is-entering{animation:estIn .25s ease both}
-.est-step.is-back{--est-dx:-14px}
-@keyframes estIn{from{opacity:0;transform:translateX(var(--est-dx,14px))}to{opacity:1;transform:none}}
-.est-title{margin:0 0 var(--s-4);font-family:var(--serif);font-size:1.6rem;font-weight:600;line-height:1.1;color:var(--charcoal)}
-.est-title:focus{outline:none}   /* focus moves here for screen readers; the heading isn't interactive */
-.est-title .opt{font-family:var(--sans);font-size:.85rem;font-weight:400;color:var(--muted)}
-.est .field input{min-height:52px}
-/* tap-to-select tiles (real buttons with aria-pressed) */
-.est-q{margin:0 0 var(--s-5)}
-.est-q-label{margin:0 0 10px;font-size:.95rem;font-weight:600;color:var(--charcoal)}
-.est-q-label .opt{margin-left:4px;font-size:.84rem;font-weight:400;color:var(--muted)}
-.est-q.invalid .error,.est-check.invalid .error{display:block}
-.tiles{display:grid;gap:10px}
-.tile{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:12px 34px 12px 14px;font:600 .95rem/1.25 var(--sans);color:var(--charcoal);text-align:left;background:#fff;border:1.5px solid #D8D0C4;border-radius:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background-color .2s,box-shadow .2s}
-.tile svg{width:20px;height:20px;color:var(--gold-text);flex:none}
-.tile:hover{border-color:var(--gold)}
-.tile[aria-pressed="true"]{border-color:var(--gold);background:#FBF6EA;box-shadow:inset 0 0 0 1px var(--gold)}
-.tile[aria-pressed="true"]::after{content:"";position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23211F1D' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
-.est-q.invalid .tile{border-color:#C9A79E}
-/* service tiles: one column of rows on narrow phones (2 columns would wrap "Septic Installation"),
-   2 columns of icon-on-top tiles from 480px, 3 columns from 600px */
-@media (min-width:480px){
-  .tiles--icons{grid-template-columns:1fr 1fr}
-  .tiles--icons .tile{flex-direction:column;justify-content:center;gap:8px;min-height:92px;padding:14px 10px;text-align:center}
-  .tiles--icons .tile svg{width:24px;height:24px}
-}
-@media (min-width:600px){
-  .tiles--icons{grid-template-columns:repeat(3,1fr)}
-  .tiles--rows{grid-template-columns:1fr 1fr}
-  .tiles--3{grid-template-columns:repeat(3,1fr)}
-}
-/* step navigation */
-.est-nav{display:flex;align-items:center;gap:8px;margin-top:var(--s-5)}
-.est .est-nav .btn{flex:1;width:auto}
-.est-back,.est-skip{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 12px;background:none;border:0;border-radius:var(--radius-sm);font:600 .95rem/1 var(--sans);color:var(--charcoal);cursor:pointer}
-.est-back{padding-left:4px}
-.est-back svg{width:16px;height:16px;transform:rotate(180deg)}
-.est-back:hover,.est-skip:hover{color:var(--gold-text)}
-.est-skip{color:var(--muted);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
-/* review */
-.est-summary{margin:0 0 var(--s-4);border:1px solid var(--line);border-radius:8px}
-.est-sum-sec{padding:10px 14px 12px}
-.est-sum-sec + .est-sum-sec{border-top:1px solid var(--line)}
-.est-sum-head{display:flex;justify-content:space-between;align-items:center}
-.est-sum-head h5{margin:0;font:600 .72rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.est-edit{min-width:44px;min-height:44px;margin:-10px -10px -8px 0;padding:0 10px;background:none;border:0;font:600 .88rem/1 var(--sans);color:var(--gold-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.est-edit:hover{color:var(--charcoal)}
-.est-summary dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0;font-size:.92rem;line-height:1.4}
-.est-summary dt{color:var(--muted)}
-.est-summary dd{margin:0;font-weight:500;color:var(--charcoal);overflow-wrap:anywhere;white-space:pre-line}
-.est-sum-empty{margin:0;font-size:.92rem;color:var(--muted)}
-.est-consent{display:flex;align-items:flex-start;gap:10px;padding:4px 0;font-size:.92rem;line-height:1.45;color:var(--charcoal);cursor:pointer}
-.est-consent input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--gold-hover);cursor:pointer}
-.est-check.invalid .est-consent input{outline:2px solid #A0341F;outline-offset:1px}
-.est-check .error{margin-left:32px}
-.form-note a{color:inherit;white-space:nowrap}
-.btn.is-loading::before{content:"";width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:estSpin .7s linear infinite}
-.btn:disabled{cursor:progress;opacity:.85}
-@keyframes estSpin{to{transform:rotate(360deg)}}
-/* thank-you screen */
-.est-done{display:none;flex-direction:column;align-items:center;text-align:center;padding:var(--s-4) 0 var(--s-2)}
-.form-card.sent form,.form-card.sent .est-head{display:none}
-.form-card.sent .est-done{display:flex}
-.est-done-logo{width:120px;height:auto;margin:0 0 var(--s-4)}
-.est-done-check{width:56px;height:56px;margin:0 0 var(--s-4);fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.est-done-check circle{stroke-dasharray:151;animation:estDraw .6s ease-out both .15s;--est-len:151}
-.est-done-check path{stroke-width:3.2;stroke-dasharray:36;animation:estDraw .35s ease-out both .65s;--est-len:36}
-@keyframes estDraw{from{stroke-dashoffset:var(--est-len)}to{stroke-dashoffset:0}}
-.est-done h3{margin:0 0 6px;font-size:clamp(1.6rem,1.4rem + .6vw,2rem)}
-.est-done h3:focus{outline:none}
-.est-done > p{margin:0 0 var(--s-5);color:var(--muted)}
-.est-done .btn{max-width:340px}
-.est-done .nowrap{white-space:nowrap}
-.est-done .link-arrow{align-self:center;margin-top:var(--s-2)}
-
 /* ================= FOOTER ================= */
 .site-footer{background:var(--charcoal-deep);color:rgba(255,255,255,.72);padding:var(--s-9) 0 var(--s-6);font-size:.95rem}
 .footer-grid{display:grid;gap:var(--s-7);margin-bottom:var(--s-7)}
@@ -416,12 +298,10 @@ p{margin:0 0 1em}
 @media (min-width:600px){
   .cta-actions{flex-direction:row;justify-content:center;gap:28px}
   .cta-band .btn{width:auto}
-  .form-row{grid-template-columns:1fr 1fr}
 }
 
 /* ================= ≥768px (tablet) ================= */
 @media (min-width:768px){
-  .form-card{padding:var(--s-7) var(--s-7)}
   .footer-grid{grid-template-columns:1.5fr 1fr 1fr}
   .footer-grid > :last-child{grid-column:1 / -1}
   .footer-bottom{flex-direction:row;justify-content:space-between}
@@ -456,7 +336,6 @@ p{margin:0 0 1em}
   .bleed-text{align-self:center;padding:var(--s-9) max(var(--gutter), calc((100vw - var(--wrap)) / 2)) var(--s-9) clamp(48px,6vw,112px);max-width:none}
 
 
-  .contact-grid{grid-template-columns:5fr 7fr;gap:clamp(48px,6vw,112px);align-items:start}
   .footer-grid{grid-template-columns:2fr 1fr 1fr 1.3fr}
   .footer-grid > :last-child{grid-column:auto}
 }
@@ -481,7 +360,6 @@ main > section[id], main > section{scroll-margin-top:var(--header-h)}   /* nav l
   .split-media img{max-height:45svh}
   .bleed-media img{min-height:0;max-height:45svh}
   .bleed-text{padding:var(--section-y) var(--gutter)}
-  .contact-grid{gap:36px}
 }
 
 @media (min-width:1024px){
@@ -512,29 +390,6 @@ main > section[id], main > section{scroll-margin-top:var(--header-h)}   /* nav l
 
   /* CTA band */
 
-  /* Contact: info beside a compact form */
-  .contact-grid{align-items:center}
-  .contact-list{margin-top:clamp(16px,3vh,32px)}
-  .contact-list li{padding:clamp(8px,1.4vh,16px) 0}
-  .form-card{padding:clamp(20px,3.5vh,40px) clamp(24px,3vw,40px)}
-  .est-head > p{margin-bottom:clamp(10px,1.6vh,16px)}
-  .est-progress{margin-bottom:clamp(14px,2.4vh,24px)}
-  /* compact steps so the tallest one (step 2 with the land question) fits one screen */
-  .est-title{margin-bottom:clamp(8px,1.4vh,14px);font-size:1.45rem}
-  .est .field input{min-height:48px}
-  .est-q{margin-bottom:clamp(10px,1.6vh,18px)}
-  .est-q-label{margin-bottom:8px}
-  .tiles{gap:8px}
-  .tile{min-height:44px;padding-top:8px;padding-bottom:8px}
-  .tiles--icons .tile{min-height:clamp(62px,7.6vh,84px);gap:6px;padding:8px}
-  .tiles--icons .tile svg{width:22px;height:22px}
-  .est-nav{margin-top:clamp(12px,2vh,20px)}
-  .field{margin-bottom:clamp(8px,1.6vh,16px)}
-  .field label{margin-bottom:4px;font-size:.88rem}
-  .field input,.field select{min-height:44px;padding:10px 12px}
-  .field textarea{min-height:clamp(64px,10vh,120px);padding:10px 12px}
-  .form-card .btn{min-height:48px}
-  .form-note{margin-top:8px}
 }
 /* ================= SCROLL REVEAL =================
    Elements marked data-reveal fade in and rise slightly (or slide from a side) once,
@@ -603,8 +458,8 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
 @keyframes introLogo{to{opacity:1;transform:none}}
 
 /* ================= STICKY "GET A FREE ESTIMATE" PILL =================
-   Fixed bottom-right. Hidden while the hero, the estimate form (#contact), the footer, or any other
-   estimate / call button is on screen (JS toggles .is-visible). z-index sits under the mobile menu (150). */
+   Fixed bottom-right, links to contact.html. Hidden while the hero, the footer, or any other
+   estimate / contact / call button is on screen (JS toggles .is-visible). z-index sits under the mobile menu (150). */
 .cta-pill{position:fixed;z-index:140;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--gold);background:var(--charcoal);color:var(--gold-light);font:600 .95rem/1 var(--sans);letter-spacing:.01em;text-decoration:none;box-shadow:0 12px 28px -12px rgba(0,0,0,.55);
   opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s,background-color .2s,color .2s}
 .cta-pill svg{width:18px;height:18px;transition:transform .2s}
@@ -638,6 +493,9 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
   /* desktop: current page keeps its gold underline */
   .main-nav a[aria-current]{color:var(--charcoal-deep);font-weight:600}
   .main-nav a[aria-current]::after{transform:scaleX(1)}
+  /* on the contact page the header "Contact Us" button turns gold */
+  .header-actions .btn[aria-current="page"]{background:var(--gold);border-color:var(--gold);color:var(--charcoal-deep)}
+  .header-actions .btn[aria-current="page"]:hover{background:var(--gold-hover);border-color:var(--gold-hover)}
   /* Services dropdown: opens on hover or keyboard focus, closes with Esc */
   .nav-dd{position:relative}
   .nav-caret{width:14px;height:14px;margin-left:4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
@@ -683,27 +541,10 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
 <!-- Icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></g></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></g></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
-  <symbol id="i-tool" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></g></symbol>
-  <symbol id="i-hammer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.6 15 22 10.6"/><path d="m20.9 11.7-1.2-1.2a3.2 3.2 0 0 1-.9-2.3v-.9L16 4.6A5.6 5.6 0 0 0 12.1 3H9l.9.8A6.2 6.2 0 0 1 12 8.4V10l2 2h2.5l2.3 1.9"/></g></symbol>
-  <symbol id="i-slab" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></g></symbol>
-  <symbol id="i-tank" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol>
-  <symbol id="i-question" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></g></symbol>
-  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
-  <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></g></symbol>
-  <symbol id="i-minus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></g></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></g></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></g></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-swipe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M15 7l5 5-5 5"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.2c-.3 0-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.2H7.6V12h2.7v10H14V12h2.8l.4-3.5z"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></g></symbol>
-  <symbol id="i-google" viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></symbol>
 </svg>
 
 <!-- ================= HEADER ================= -->
@@ -740,7 +581,7 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
       <a class="header-phone" href="tel:+19103857680" data-phone-link><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-phone-text>(910) 385-7680</span></a>
       <a class="icon-btn" href="#facebook" data-facebook-link aria-label="RamFam Builders on Facebook" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
       <a class="icon-btn" href="https://www.instagram.com/ramfambuilders/" data-instagram-link aria-label="RamFam Builders on Instagram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
-      <a class="btn btn--charcoal btn--sm" href="#contact">Contact Us</a>
+      <a class="btn btn--charcoal btn--sm" href="contact.html">Contact Us</a>
     </div>
 
     <div class="header-mobile">
@@ -773,10 +614,10 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
       <li><a href="gallery.html">See Our Work</a></li>
       <li><a href="story.html">Our Story</a></li>
       <li><a href="reviews.html">Reviews</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
-  <a class="btn btn--gold" href="#contact">Get a Free Estimate</a>
+  <a class="btn btn--gold" href="contact.html">Get a Free Estimate</a>
   <a class="btn btn--ghost" href="tel:+19103857680" data-phone-link><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call <span data-phone-text>(910) 385-7680</span></a>
   <p class="menu-meta">Family owned · Licensed &amp; insured · Serving <span data-area-text>Eastern North Carolina</span></p>
 </div>
@@ -854,7 +695,7 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
       <li><svg aria-hidden="true"><use href="#i-check"/></svg>Quality materials, clean job sites, and tight finish work</li>
       <li><svg aria-hidden="true"><use href="#i-check"/></svg>Clear schedules and a straight answer whenever you call</li>
     </ul>
-    <a class="btn btn--gold" href="#contact">Start the Process</a>
+    <a class="btn btn--gold" href="contact.html">Start the Process</a>
   </div>
 </section>
 
@@ -869,163 +710,15 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
     <h2 id="cta-title">Ready to build?</h2>
     <p>Tell us about your project and we'll get back to you with a free, no-pressure estimate.</p>
     <div class="cta-actions">
-      <a class="btn btn--gold" href="#contact">Get a Free Estimate</a>
+      <a class="btn btn--gold" href="contact.html">Get a Free Estimate</a>
       <a class="cta-phone" href="tel:+19103857680" data-phone-link><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-phone-text>(910) 385-7680</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 5. CONTACT ================= -->
-<section class="section" id="contact" aria-labelledby="contact-title">
-  <div class="wrap contact-grid" data-reveal-stagger="100">
-    <div data-reveal>
-      <p class="eyebrow">Free Estimate</p>
-      <h2 id="contact-title">Let's Talk About Your Project</h2>
-      <p class="lead">Fill out the form and a member of our family will reach out within one business day. Prefer to talk now? Give us a call.</p>
-      <ul class="contact-list">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><div><small>Call or text</small><a href="tel:+19103857680" data-phone-link><span data-phone-text>(910) 385-7680</span></a></div></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><div><small>Email</small><a href="mailto:ramfambuilders@gmail.com" data-email-link><span data-email-text>ramfambuilders@gmail.com</span></a></div></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><div><small>Service area</small><span data-area-text>Eastern North Carolina</span></div></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><div><small>Hours</small><span data-hours-text>Mon–Fri 7am–6pm · Sat by appointment</span></div></li>
-      </ul>
-    </div>
-
-    <div class="form-card est" id="form-card" data-reveal>
-      <div class="est-head">
-        <h3>Request a Free Estimate</h3>
-        <p>Takes about a minute. No obligation.</p>
-        <div class="est-progress">
-          <p class="est-progress-text" aria-live="polite"><span id="est-step-label">Step 1 of 4</span><span id="est-step-name">Your info</span></p>
-          <div class="est-bar" role="progressbar" aria-label="Form progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Step 1 of 4: Your info"><span></span></div>
-        </div>
-      </div>
-      <!--
-        FORM ENDPOINT: set SITE_CONFIG.formEndpoint in the script below to your form service URL,
-        e.g. Formspree "https://formspree.io/f/xxxxxxx", Basin, Getform, or a Vercel function "/api/estimate".
-        While it's empty, the form validates and shows the thank-you screen but DOES NOT send data anywhere.
-        One step shows at a time, but it's still one <form>: every step's fields (including the hidden
-        inputs the tiles fill in) are posted together as FormData. No file upload: add one only if the
-        form service you pick accepts files.
-      -->
-      <form id="estimate-form" action="#" method="POST" novalidate>
-        <!-- Step 1: contact info -->
-        <div class="est-step" data-step="1" role="group" aria-labelledby="est-t1">
-          <h4 class="est-title" id="est-t1" tabindex="-1">Your info</h4>
-          <div class="field">
-            <label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
-            <p class="error" id="e-name">Please enter your name.</p>
-          </div>
-          <div class="field">
-            <label for="f-phone">Phone <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(910) 555-0123" required aria-describedby="e-phone">
-            <p class="error" id="e-phone">Please enter a 10-digit phone number.</p>
-          </div>
-          <div class="field">
-            <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
-            <p class="error" id="e-email">Please enter a valid email address.</p>
-          </div>
-          <div class="est-nav">
-            <button class="btn btn--gold" type="button" data-next>Continue</button>
-          </div>
-        </div>
-
-        <!-- Step 2: project (tiles write into the hidden inputs below) -->
-        <div class="est-step" data-step="2" role="group" aria-labelledby="est-t2" hidden>
-          <h4 class="est-title" id="est-t2" tabindex="-1">Your project</h4>
-          <div class="est-q" id="q-service" role="group" aria-labelledby="q-service-label" aria-describedby="e-service">
-            <p class="est-q-label" id="q-service-label">What do you need? <span class="opt">Select all that apply</span></p>
-            <div class="tiles tiles--icons">
-              <button class="tile" type="button" data-group="service" data-value="Custom Home" aria-pressed="false"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Custom Home</span></button>
-              <button class="tile" type="button" data-group="service" data-value="Remodel / Addition" aria-pressed="false"><svg aria-hidden="true"><use href="#i-hammer"/></svg><span>Remodel / Addition</span></button>
-              <button class="tile" type="button" data-group="service" data-value="Concrete" aria-pressed="false"><svg aria-hidden="true"><use href="#i-slab"/></svg><span>Concrete</span></button>
-              <button class="tile" type="button" data-group="service" data-value="Septic Installation" aria-pressed="false"><svg aria-hidden="true"><use href="#i-tank"/></svg><span>Septic Installation</span></button>
-              <button class="tile" type="button" data-group="service" data-value="Septic Repair" aria-pressed="false"><svg aria-hidden="true"><use href="#i-tool"/></svg><span>Septic Repair</span></button>
-              <button class="tile" type="button" data-group="service" data-value="Not sure yet" aria-pressed="false"><svg aria-hidden="true"><use href="#i-question"/></svg><span>Not sure yet</span></button>
-            </div>
-            <p class="error" id="e-service">Please choose at least one service.</p>
-          </div>
-          <div class="est-q" id="q-timeline" role="group" aria-labelledby="q-timeline-label" aria-describedby="e-timeline">
-            <p class="est-q-label" id="q-timeline-label">When are you hoping to start?</p>
-            <div class="tiles tiles--rows">
-              <button class="tile" type="button" data-group="timeline" data-value="As soon as possible" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bolt"/></svg><span>As soon as possible</span></button>
-              <button class="tile" type="button" data-group="timeline" data-value="1–3 months" aria-pressed="false"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span>1–3 months</span></button>
-              <button class="tile" type="button" data-group="timeline" data-value="3–6 months" aria-pressed="false"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span>3–6 months</span></button>
-              <button class="tile" type="button" data-group="timeline" data-value="6+ months / just planning" aria-pressed="false"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>6+ months / just planning</span></button>
-            </div>
-            <p class="error" id="e-timeline">Please choose a timeline.</p>
-          </div>
-          <div class="est-q" id="q-land" role="group" aria-labelledby="q-land-label" hidden>
-            <p class="est-q-label" id="q-land-label">Do you already have land or a lot?</p>
-            <div class="tiles tiles--3">
-              <button class="tile" type="button" data-group="land" data-value="Yes" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Yes</span></button>
-              <button class="tile" type="button" data-group="land" data-value="Not yet" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Not yet</span></button>
-              <button class="tile" type="button" data-group="land" data-value="Not applicable" aria-pressed="false"><svg aria-hidden="true"><use href="#i-minus"/></svg><span>Not applicable</span></button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="f-location">Project location <span class="opt">(town or county)</span></label>
-            <input id="f-location" name="location" type="text" autocomplete="address-level2" placeholder="e.g. Goldsboro, Wayne County">
-          </div>
-          <input type="hidden" name="service">
-          <input type="hidden" name="timeline">
-          <input type="hidden" name="land" disabled>
-          <div class="est-nav">
-            <button class="est-back" type="button" data-back><svg aria-hidden="true"><use href="#i-arrow"/></svg>Back</button>
-            <button class="btn btn--gold" type="button" data-next>Continue</button>
-          </div>
-        </div>
-
-        <!-- Step 3: optional details -->
-        <div class="est-step" data-step="3" role="group" aria-labelledby="est-t3" hidden>
-          <h4 class="est-title" id="est-t3" tabindex="-1">More details <span class="opt">(optional)</span></h4>
-          <div class="field">
-            <label for="f-details">Anything else we should know?</label>
-            <textarea id="f-details" name="details" placeholder="Size, style, budget range, questions…"></textarea>
-          </div>
-          <div class="est-nav">
-            <button class="est-back" type="button" data-back><svg aria-hidden="true"><use href="#i-arrow"/></svg>Back</button>
-            <button class="est-skip" type="button" data-goto="4">Skip</button>
-            <button class="btn btn--gold" type="button" data-next>Continue</button>
-          </div>
-        </div>
-
-        <!-- Step 4: review + consent + submit -->
-        <div class="est-step" data-step="4" role="group" aria-labelledby="est-t4" hidden>
-          <h4 class="est-title" id="est-t4" tabindex="-1">Review &amp; submit</h4>
-          <div class="est-summary" id="est-summary"></div>
-          <div class="est-check">
-            <label class="est-consent"><input type="checkbox" name="consent" value="Yes" required aria-describedby="e-consent"><span>I agree to be contacted by RamFam Builders by phone, text, or email about my request.</span></label>
-            <p class="error" id="e-consent">Please check this box so we can reach you.</p>
-          </div>
-          <!-- spam honeypot: keep hidden -->
-          <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-          <div class="est-nav">
-            <button class="est-back" type="button" data-back><svg aria-hidden="true"><use href="#i-arrow"/></svg>Back</button>
-            <button class="btn btn--gold" type="submit"><span class="btn-label">Request My Free Estimate</span></button>
-          </div>
-          <p class="form-note" role="status">We never share your information.</p>
-          <p class="form-legal">By submitting, you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
-        </div>
-      </form>
-
-      <!-- Thank-you screen: replaces the form after a successful submit -->
-      <div class="est-done">
-        <img class="est-done-logo" src="logo-transparent.png" alt="RamFam Builders" width="1586" height="850" loading="lazy" decoding="async">
-        <svg class="est-done-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="m15 27 7 7 15-16"/></svg>
-        <h3 id="est-done-title" tabindex="-1">Thanks, <span data-first-name>neighbor</span>!</h3>
-        <p>Eddie will reach out within 24 hours.</p>
-        <a class="btn btn--gold" href="tel:+19103857680" data-phone-link><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="nowrap">Call now: <span data-phone-text>(910) 385-7680</span></span></a>
-        <a class="link-arrow" href="gallery.html"><span>See Our Work</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- ================= 6. FOOTER ================= -->
+<!-- ================= 5. FOOTER ================= -->
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -1049,7 +742,7 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
           <li><a href="gallery.html">See Our Work</a></li>
           <li><a href="story.html">Our Story</a></li>
           <li><a href="reviews.html">Reviews</a></li>
-          <li><a href="#contact">Free Estimate</a></li>
+          <li><a href="contact.html">Free Estimate</a></li>
         </ul>
       </nav>
       <div>
@@ -1077,8 +770,8 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
   </div>
 </footer>
 
-<!-- Sticky "Get a Free Estimate" pill (shows after the hero, hides at the estimate form and the footer) -->
-<a class="cta-pill" id="cta-pill" href="#contact">Get a Free Estimate<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<!-- Sticky "Get a Free Estimate" pill (links to contact.html; hidden at the hero, the footer and next to other estimate buttons) -->
+<a class="cta-pill" id="cta-pill" href="contact.html">Get a Free Estimate<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 
 <script>
 /* =====================================================================
@@ -1104,8 +797,7 @@ const SITE_CONFIG = {
   instagram:         "https://www.instagram.com/ramfambuilders/",
   googleReview:      "#google-review-link",     // REPLACE: your Google "write a review" link
   googleRating:      "5.0",                     // REPLACE
-  googleReviewCount: "25",                      // REPLACE
-  formEndpoint:      ""                         // REPLACE: e.g. "https://formspree.io/f/xxxxxxx" (empty = nothing is sent)
+  googleReviewCount: "25"                       // REPLACE
 };
 
 /* ===================== no edits needed below ===================== */
@@ -1164,160 +856,6 @@ const SITE_CONFIG = {
     if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); toggle.focus(); }
   });
   matchMedia("(min-width:1024px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
-
-
-  /* ---- Estimate form: 4 steps in one card. Still a single <form> posted as FormData to
-     C.formEndpoint; the tiles fill hidden inputs (service, timeline, land). ---- */
-  const form = $("#estimate-form"), card = $("#form-card"), note = $(".form-note", form), F = form.elements;
-  const steps = $$(".est-step", form), NAMES = ["Your info", "Your project", "More details", "Review & submit"];
-  const bar = $(".est-bar", card), noteText = note.textContent;
-  const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-  let cur = 1, sending = false;
-  // after a step change: keep the card's top below the sticky header, and show the whole card when it fits
-  const reveal = () => {
-    const r = card.getBoundingClientRect(), header = $(".site-header").offsetHeight;
-    let dy = 0;
-    if (r.top < header) dy = r.top - header - 12;
-    else if (r.bottom > innerHeight && r.height <= innerHeight - header) dy = Math.min(r.bottom - innerHeight + 12, r.top - header - 12);
-    if (dy) scrollTo({ top: scrollY + dy, behavior: smooth() });
-  };
-
-  // phone: (xxx) xxx-xxxx while typing; a leading 1 country code is dropped
-  const phoneDigits = v => { const d = v.replace(/\D/g, ""); return d.length > 10 && d[0] === "1" ? d.slice(1) : d; };
-  F.phone.addEventListener("input", () => {
-    const d = phoneDigits(F.phone.value).slice(0, 10);
-    F.phone.value = d.length > 6 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0, 3)}) ${d.slice(3)}` : d ? "(" + d : "";
-  });
-
-  const rules = {
-    name:  v => v.trim().length >= 2,
-    phone: v => phoneDigits(v).length === 10,
-    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
-  };
-  const mark = (box, bad, el) => { box.classList.toggle("invalid", bad); if (el) el.setAttribute("aria-invalid", String(bad)); return !bad; };
-  const check = el => mark(el.closest(".field"), !rules[el.name](el.value), el);
-  Object.keys(rules).forEach(n => {
-    const el = F[n];
-    el.addEventListener("blur", () => { if (el.value) check(el); });
-    el.addEventListener("input", () => { if (el.closest(".field").classList.contains("invalid")) check(el); });
-  });
-
-  // tiles: service is multi-select, timeline + land are single-select
-  const picked = g => $$(`.tile[data-group="${g}"][aria-pressed="true"]`, form).map(t => t.dataset.value);
-  const syncTiles = () => {
-    F.service.value = picked("service").join(", ");
-    F.timeline.value = picked("timeline")[0] || "";
-    const land = picked("service").includes("Custom Home");   // the land question only applies to custom homes
-    $("#q-land").hidden = !land;
-    F.land.disabled = !land;   // disabled = left out of the payload
-    F.land.value = land ? picked("land")[0] || "" : "";
-  };
-  $$(".tile", form).forEach(t => t.addEventListener("click", () => {
-    const g = t.dataset.group, on = t.getAttribute("aria-pressed") === "true";
-    if (g === "service") t.setAttribute("aria-pressed", String(!on));
-    else $$(`.tile[data-group="${g}"]`, form).forEach(o => o.setAttribute("aria-pressed", String(o === t)));
-    syncTiles();
-    const q = t.closest(".est-q");
-    if (q.classList.contains("invalid")) mark(q, !(g === "service" ? F.service.value : F.timeline.value));
-  }));
-  F.consent.addEventListener("change", () => { if (F.consent.checked) mark($(".est-check", form), false, F.consent); });
-  // service pages link here as index.html?service=Concrete#contact: pre-select that service
-  new URLSearchParams(location.search).getAll("service").forEach(v => {
-    const tile = $$(`.tile[data-group="service"]`, form).find(t => t.dataset.value === v);
-    if (tile && tile.getAttribute("aria-pressed") !== "true") tile.click();
-  });
-
-  const valid = n => {
-    if (n === 1) {
-      const bad = ["name", "phone", "email"].map(k => F[k]).filter(el => !check(el));
-      if (bad.length) bad[0].focus();
-      return !bad.length;
-    }
-    if (n === 2) {
-      const ok = [mark($("#q-service"), !F.service.value), mark($("#q-timeline"), !F.timeline.value)];
-      if (ok.includes(false)) $(".est-q.invalid .tile", form).focus();
-      return !ok.includes(false);
-    }
-    if (n === 4) {
-      const ok = mark($(".est-check", form), !F.consent.checked, F.consent);
-      if (!ok) F.consent.focus();
-      return ok;
-    }
-    return true;
-  };
-
-  const summary = () => {
-    const rows = pairs => pairs.filter(p => p[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
-    const secs = [
-      [1, "Your info", rows([["Name", F.name.value.trim()], ["Phone", F.phone.value], ["Email", F.email.value.trim()]])],
-      [2, "Your project", rows([["Services", F.service.value], ["Start", F.timeline.value], ["Land", F.land.disabled ? "" : F.land.value], ["Location", F.location.value.trim()]])],
-      [3, "Details", rows([["Notes", F.details.value.trim()]])]
-    ];
-    $("#est-summary").innerHTML = secs.map(([n, title, body]) =>
-      `<div class="est-sum-sec"><div class="est-sum-head"><h5>${title}</h5><button class="est-edit" type="button" data-goto="${n}" aria-label="Edit ${title.toLowerCase()}">Edit</button></div>` +
-      (body ? `<dl>${body}</dl>` : `<p class="est-sum-empty">None added</p>`) + `</div>`).join("");
-  };
-
-  const go = n => {
-    const back = n < cur;
-    cur = n;
-    steps.forEach(s => {
-      const on = +s.dataset.step === n;
-      s.hidden = !on;
-      s.classList.remove("is-entering", "is-back");
-      if (on) { void s.offsetWidth; s.classList.add("is-entering"); s.classList.toggle("is-back", back); }
-    });
-    $("#est-step-label").textContent = `Step ${n} of 4`;
-    $("#est-step-name").textContent = NAMES[n - 1];
-    bar.setAttribute("aria-valuenow", n);
-    bar.setAttribute("aria-valuetext", `Step ${n} of 4: ${NAMES[n - 1]}`);
-    $("span", bar).style.transform = `scaleX(${n / 4})`;
-    if (n === 4) summary();
-    reveal();
-    $(".est-title", steps[n - 1]).focus({ preventScroll: true });
-  };
-
-  form.addEventListener("click", e => {
-    const b = e.target.closest("[data-next],[data-back],[data-goto]");
-    if (!b) return;
-    if (b.hasAttribute("data-next")) { if (valid(cur)) go(cur + 1); }
-    else if (b.hasAttribute("data-back")) go(cur - 1);
-    else go(+b.dataset.goto);
-  });
-  // Enter in a text field moves forward instead of submitting early
-  form.addEventListener("keydown", e => {
-    if (e.key !== "Enter" || e.target.tagName !== "INPUT" || e.target.type === "checkbox" || cur === 4) return;
-    e.preventDefault();
-    $("[data-next]", steps[cur - 1]).click();
-  });
-
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-    if (cur < 4) { $("[data-next]", steps[cur - 1]).click(); return; }
-    if (sending || !valid(4)) return;
-    if (F.company.value) return; // bot filled the honeypot
-
-    const btn = $("button[type=submit]", form), label = $(".btn-label", btn), text = label.textContent;
-    sending = true;
-    btn.disabled = true; btn.classList.add("is-loading"); btn.setAttribute("aria-busy", "true"); label.textContent = "Sending…";
-    note.classList.remove("is-error"); note.textContent = noteText;
-    try {
-      if (C.formEndpoint) {
-        const res = await fetch(C.formEndpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-        if (!res.ok) throw new Error("Request failed");
-      }
-      $("[data-first-name]", card).textContent = F.name.value.trim().split(/\s+/)[0];
-      card.classList.add("sent");
-      reveal();
-      $("#est-done-title").focus({ preventScroll: true });
-    } catch (err) {
-      // stay on the review step with every answer kept
-      sending = false;
-      btn.disabled = false; btn.classList.remove("is-loading"); btn.removeAttribute("aria-busy"); label.textContent = text;
-      note.classList.add("is-error");
-      note.innerHTML = `Sorry, your request didn't go through. Your answers are saved, so you can try again, or call us at <a href="tel:${esc(C.phoneLink)}">${esc(C.phoneDisplay)}</a>.`;
-    }
-  });
 })();
 </script>
 <!-- Scroll reveal (fade + rise once, IntersectionObserver, no libraries) -->
@@ -1423,13 +961,13 @@ const SITE_CONFIG = {
 
   /* ---- Sticky "Get a Free Estimate" pill: visible only when nothing else on screen already
      offers the same thing, so it never sits on top of another button. Hidden while any of
-     these is in view: the hero, the estimate form section (#contact), the footer, or any other
-     estimate / contact / call button in the page (links to #contact or tel:). The header and
+     these is in view: the hero, the footer, or any other estimate / contact / call button in
+     the page (links to contact.html or tel:). The header and
      the phone menu are left out: they are always on screen. ---- */
   var pill = document.getElementById("cta-pill");
   if (!pill || !("IntersectionObserver" in window)) return;
-  var watched = [document.getElementById("top"), document.getElementById("contact"), document.querySelector(".site-footer")]
-    .concat(Array.prototype.slice.call(document.querySelectorAll('main a[href$="#contact"], main a[href^="tel:"]')))
+  var watched = [document.getElementById("top"), document.querySelector(".site-footer")]
+    .concat(Array.prototype.slice.call(document.querySelectorAll('main a[href^="contact.html"], main a[href^="tel:"]')))
     .filter(function (el, i, all) { return el && all.indexOf(el) === i; });
   var inView = new Set([watched[0]]);   // the page starts at the hero
   var io = new IntersectionObserver(function (entries) {
