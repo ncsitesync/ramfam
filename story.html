@@ -688,6 +688,12 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
 .builder-points svg{width:17px;height:17px;color:var(--gold-text);flex:none}
 .split .builder-license{font-size:.86rem;font-weight:500;color:var(--muted)}
 @media (min-width:600px){ .builder-points{flex-direction:row;flex-wrap:wrap;gap:10px 20px} }
+/* phones: a smaller, centered 4:5 portrait (full head and shoulders) with a tighter gold frame offset */
+@media (max-width:767px){
+  .builder-photo{width:80%;max-width:340px;margin:0 auto 12px}
+  .builder-photo img{aspect-ratio:4/5;max-height:none;object-position:center 20%}
+  .builder-photo.framed::after{inset:11px -11px -11px 11px}
+}
 /* ===== NAV DROPDOWN (synced by tools/sync-nav.js; edit it there) ===== */
 /* current page in the nav */
 .menu-overlay a[aria-current="page"],.m-dd-toggle[data-current]{color:var(--gold-light)}
