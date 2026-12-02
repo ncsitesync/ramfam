@@ -244,7 +244,7 @@ p{margin:0 0 1em}
 .filters::-webkit-scrollbar{display:none}
 .filter-btn{flex:none;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:#fff;border-radius:999px;font:500 .9rem var(--sans);color:var(--charcoal);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
 .filter-btn:hover{border-color:var(--charcoal)}
-.filter-btn[aria-pressed="true"]{background:var(--charcoal);border-color:var(--charcoal);color:#fff}
+.filter-btn[aria-selected="true"]{background:var(--charcoal);border-color:var(--charcoal);color:#fff}
 /* Recent Projects header: title + "See All Our Work" on one line; lead and filters below */
 .gallery-head{display:grid;grid-template-areas:"title" "lead" "all" "filters";max-width:none}
 .gallery-head .gh-title{grid-area:title}
@@ -607,7 +607,8 @@ main > section[id], main > section{scroll-margin-top:var(--header-h)}   /* nav l
 
 .ggroups{padding-top:clamp(16px,2.2vw,24px);padding-bottom:clamp(48px,6vw,80px);transition:opacity .25s ease}
 .ggroups.is-fading{opacity:0}
-.ggroup{container-type:inline-size;scroll-margin-top:calc(var(--header-h) + 68px)}
+.ggroup{container-type:inline-size;scroll-margin-top:calc(var(--header-h) + var(--gtabs-h, 58px) + 16px)}   /* --gtabs-h: tab bar height, set by JS */
+.ggroups{scroll-margin-top:calc(var(--header-h) + var(--gtabs-h, 58px))}
 .ggroup[hidden],.filter-btn[hidden],.gtabs[hidden]{display:none}
 .ggroup + .ggroup:not([hidden]){margin-top:clamp(28px,4vw,44px)}
 .ggroup-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-4);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -681,6 +682,63 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
 .js .split-media[data-reveal].is-revealed img,.js .bleed-media[data-reveal].is-revealed img{transform:none}
 @media (prefers-reduced-motion:reduce){
   .js [data-reveal],.js [data-reveal] img{opacity:1 !important;transform:none !important}
+}
+
+/* ================= CONCRETE: before/after sliders (ba-slider.js) =================
+   Markup lives in <template data-cat-extra="concrete"> and is added to the Concrete group.
+   Frame holds the after photo; the before photo sits on top, clipped from the right with
+   clip-path. --ba-pos (set by JS, one update per frame) drives the clip and the divider's
+   transform, so dragging never triggers layout. */
+/* Sizing: 4:3 frames in an equal 2-column grid that fills the gallery's .wrap. Each slider's
+   width is capped so the frame + caption always fit one screen under the sticky header and
+   tab bar (and never pass 70vh tall); a capped slider stays centered in its column. */
+.ba-intro{margin:0 auto var(--s-5);max-width:40rem;text-align:center;font-size:clamp(.95rem,.9rem + .2vw,1.05rem)}
+.ba-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-5)}
+.ba-item{margin:0;width:100%;justify-self:center;
+  max-width:calc(min(70vh, 100svh - var(--header-h) - var(--gtabs-h, 58px) - 170px) * 4 / 3)}
+.ba{--ba-pos:50%;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:var(--line);box-shadow:var(--shadow-sm);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.ba picture{display:block}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--ba-pos)) 0 0);will-change:clip-path}
+.ba-divider{position:absolute;inset:0;transform:translateX(var(--ba-pos));will-change:transform;pointer-events:none}
+.ba-divider::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:var(--gold);box-shadow:var(--shadow-sm)}
+.ba-handle{position:absolute;left:0;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--gold);color:var(--charcoal-deep);border:3px solid var(--white);box-shadow:var(--shadow);pointer-events:auto;cursor:grab;transition:transform .2s cubic-bezier(.22,.61,.36,1),background-color .2s}
+.ba-handle svg{width:24px;height:24px}
+.ba:hover .ba-handle{transform:scale(1.08)}
+.ba.is-dragging .ba-handle{transform:scale(1.14);background:var(--gold-hover);cursor:grabbing}
+.ba.is-dragging{cursor:grabbing}
+.ba-handle:focus{outline:none}
+.ba-handle:focus-visible{outline:3px solid var(--charcoal-deep);outline-offset:3px}
+/* pills: same shape and type as .g-tag */
+.ba-label{position:absolute;top:12px;z-index:1;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:600;line-height:1.6;letter-spacing:.06em;text-transform:uppercase;pointer-events:none;transition:opacity .25s ease}
+.ba-label--before{left:12px;background:var(--charcoal-deep);color:var(--white)}
+.ba-label--after{right:12px;background:var(--gold);color:var(--charcoal-deep)}
+.ba-label.is-covered{opacity:.35}
+/* caption: same type as the gallery's project headings (.gproject-head h3) */
+.ba-item figcaption{margin-top:10px;font-family:var(--serif);font-size:clamp(1.15rem,1.05rem + .35vw,1.35rem);font-weight:600;line-height:1.2;color:var(--charcoal)}
+.ggroup .ba-grid + .gproject,.ggroup .ba-grid + .ggrid{margin-top:clamp(24px,3.5vw,36px)}
+@media (min-width:700px){
+  .ba-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-6)}
+}
+@media (prefers-reduced-motion:reduce){
+  .ba-handle,.ba-label{transition:none}
+  .ba:hover .ba-handle,.ba.is-dragging .ba-handle{transform:none}
+}
+
+/* ===== CTA BAND: compact closing banner (same block in index.html and gallery.html) =====
+   Comes last so it wins over the earlier full-screen CTA rules at every breakpoint.
+   ~350px tall on desktop; the photo is positioned so the house stays framed. */
+.cta-band{min-height:0;padding:clamp(44px,6vw,84px) 0}
+.cta-band > img,.cta-band > picture > img{object-position:50% 55%}
+.cta-band h2{font-size:clamp(2rem,1.2rem + 2.2vw,3.5rem);line-height:1.05;margin:0 0 10px}
+.cta-band p{font-size:clamp(.98rem,.94rem + .2vw,1.06rem);line-height:1.55;max-width:520px;margin:0 auto 22px;text-wrap:balance}
+.cta-actions{gap:6px}
+.cta-band .btn{min-height:48px;padding:12px 24px;font-size:.95rem;width:100%;max-width:320px}
+.cta-phone{gap:8px;font-family:var(--sans);font-size:clamp(1.05rem,1rem + .3vw,1.18rem);font-weight:600;letter-spacing:.01em}
+.cta-phone svg{width:20px;height:20px}
+@media (min-width:600px){
+  .cta-actions{flex-direction:row;justify-content:center;gap:28px}
+  .cta-band .btn{width:auto}
 }
 /* ===== NAV DROPDOWN (synced by tools/sync-nav.js; edit it there) ===== */
 /* current page in the nav */
@@ -862,19 +920,73 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
 <section aria-label="Project photos">
   <div class="gtabs">
     <div class="wrap">
-      <div class="filters" role="group" aria-label="Filter by category">
-        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter-btn" type="button" data-filter="homes" aria-pressed="false">Custom Homes</button>
-        <button class="filter-btn" type="button" data-filter="interiors" aria-pressed="false">Interiors</button>
-        <button class="filter-btn" type="button" data-filter="remodels" aria-pressed="false">Remodels</button>
-        <button class="filter-btn" type="button" data-filter="concrete" aria-pressed="false">Concrete</button>
-        <button class="filter-btn" type="button" data-filter="septic" aria-pressed="false">Septic</button>
+      <div class="filters" role="tablist" aria-label="Filter by category">
+        <button class="filter-btn" type="button" role="tab" id="tab-all" data-filter="all" aria-selected="true" aria-controls="ggroups">All</button>
+        <button class="filter-btn" type="button" role="tab" id="tab-homes" data-filter="homes" aria-selected="false" aria-controls="ggroups" tabindex="-1">Custom Homes</button>
+        <button class="filter-btn" type="button" role="tab" id="tab-interiors" data-filter="interiors" aria-selected="false" aria-controls="ggroups" tabindex="-1">Interiors</button>
+        <button class="filter-btn" type="button" role="tab" id="tab-remodels" data-filter="remodels" aria-selected="false" aria-controls="ggroups" tabindex="-1">Remodels</button>
+        <button class="filter-btn" type="button" role="tab" id="tab-concrete" data-filter="concrete" aria-selected="false" aria-controls="ggroups" tabindex="-1">Concrete</button>
+        <button class="filter-btn" type="button" role="tab" id="tab-septic" data-filter="septic" aria-selected="false" aria-controls="ggroups" tabindex="-1">Septic</button>
       </div>
     </div>
   </div>
-  <!-- The grids below are built from photos.js. Tabs for categories with no photos are hidden automatically. -->
-  <div class="wrap ggroups" id="ggroups" aria-live="polite"></div>
+  <!-- The grids below are built from photos.js. Tabs for categories with no photos are hidden automatically.
+       A <template data-cat-extra="key"> adds extra content (and shows that tab) for a category. -->
+  <div class="wrap ggroups" id="ggroups" role="tabpanel" aria-labelledby="tab-all" tabindex="-1"></div>
 </section>
+
+<!-- CONCRETE before/after sliders (ba-slider.js), shown in the Concrete group / tab.
+     To add a pair: copy one <figure class="ba-item">, change the images (same 4:5 crop for
+     both), alt text and caption. Captions are PLACEHOLDERS. -->
+<template data-cat-extra="concrete">
+  <p class="lead ba-intro">Real concrete projects across Eastern North Carolina, before and after.</p>
+  <div class="ba-grid" data-reveal-stagger="120">
+    <figure class="ba-item" data-reveal>
+      <div class="ba" data-ba>
+        <picture class="ba-after">
+          <source type="image/webp" srcset="images/gallery/concrete-ba-1-after-wide-800.webp 800w, images/gallery/concrete-ba-1-after-wide-1200.webp 1200w" sizes="(min-width:601px) 50vw, 100vw">
+          <img src="images/gallery/concrete-ba-1-after-wide-1200.jpg" srcset="images/gallery/concrete-ba-1-after-wide-800.jpg 800w, images/gallery/concrete-ba-1-after-wide-1200.jpg 1200w" sizes="(min-width:601px) 50vw, 100vw" loading="lazy" decoding="async" width="1200" height="900"
+               alt="Concrete driveway after RamFam Builders: a smooth new driveway with control joints leading under a raised white coastal home">
+        </picture>
+        <picture class="ba-before">
+          <source type="image/webp" srcset="images/gallery/concrete-ba-1-before-wide-800.webp 800w, images/gallery/concrete-ba-1-before-wide-1200.webp 1200w" sizes="(min-width:601px) 50vw, 100vw">
+          <img src="images/gallery/concrete-ba-1-before-wide-1200.jpg" srcset="images/gallery/concrete-ba-1-before-wide-800.jpg 800w, images/gallery/concrete-ba-1-before-wide-1200.jpg 1200w" sizes="(min-width:601px) 50vw, 100vw" loading="lazy" decoding="async" width="1200" height="900"
+               alt="Concrete driveway before RamFam Builders: a graded dirt pad with form boards in front of a raised white coastal home">
+        </picture>
+        <span class="ba-label ba-label--before" aria-hidden="true">Before</span>
+        <span class="ba-label ba-label--after" aria-hidden="true">After</span>
+        <div class="ba-divider">
+          <div class="ba-handle" tabindex="0" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+      </div>
+      <figcaption>Driveway Pour</figcaption>
+    </figure>
+    <figure class="ba-item" data-reveal>
+      <div class="ba" data-ba>
+        <picture class="ba-after">
+          <source type="image/webp" srcset="images/gallery/concrete-ba-2-after-wide-800.webp 800w, images/gallery/concrete-ba-2-after-wide-1200.webp 1200w" sizes="(min-width:601px) 50vw, 100vw">
+          <img src="images/gallery/concrete-ba-2-after-wide-1200.jpg" srcset="images/gallery/concrete-ba-2-after-wide-800.jpg 800w, images/gallery/concrete-ba-2-after-wide-1200.jpg 1200w" sizes="(min-width:601px) 50vw, 100vw" loading="lazy" decoding="async" width="1200" height="900"
+               alt="Concrete driveway after RamFam Builders: a long, curving finished driveway through a green lawn to a white custom home and detached garage">
+        </picture>
+        <picture class="ba-before">
+          <source type="image/webp" srcset="images/gallery/concrete-ba-2-before-wide-800.webp 800w, images/gallery/concrete-ba-2-before-wide-1200.webp 1200w" sizes="(min-width:601px) 50vw, 100vw">
+          <img src="images/gallery/concrete-ba-2-before-wide-1200.jpg" srcset="images/gallery/concrete-ba-2-before-wide-800.jpg 800w, images/gallery/concrete-ba-2-before-wide-1200.jpg 1200w" sizes="(min-width:601px) 50vw, 100vw" loading="lazy" decoding="async" width="1200" height="900"
+               alt="Concrete driveway before RamFam Builders: a graded dirt driveway path with tire tracks leading to a white custom home under construction">
+        </picture>
+        <span class="ba-label ba-label--before" aria-hidden="true">Before</span>
+        <span class="ba-label ba-label--after" aria-hidden="true">After</span>
+        <div class="ba-divider">
+          <div class="ba-handle" tabindex="0" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+      </div>
+      <figcaption>Concrete Slab</figcaption>
+    </figure>
+  </div>
+</template>
 
 <!-- ================= CTA BAND ================= -->
 <section class="cta-band" aria-labelledby="cta-title">
@@ -1041,6 +1153,8 @@ const CATEGORIES = [
 
   /* ---- Gallery: one heading per category; inside it, one subgroup per project ---- */
   const wrap = $("#ggroups");
+  /* extra markup per category from <template data-cat-extra="key"> (concrete before/after sliders) */
+  const EXTRAS = Object.fromEntries($$("template[data-cat-extra]").map(t => [t.dataset.catExtra, t]));
   const gridHTML = (items, cat) => `<ul class="ggrid" data-reveal-stagger="80" data-reveal-cols="4">${items.map(({ p, i }) => `
         <li data-reveal><button class="gcard" type="button" data-index="${i}" aria-label="View larger: ${esc(p.alt)}">
           <picture><source type="image/webp" srcset="${esc(webp(p.thumb))}">
@@ -1050,9 +1164,12 @@ const CATEGORIES = [
       </ul>`;
   wrap.innerHTML = CATEGORIES.map(cat => {
     const items = PHOTOS.map((p, i) => ({ p, i })).filter(x => x.p.category === cat.key);
-    if (!items.length) return "";                         // empty categories are skipped (their tab is hidden below)
+    const extra = EXTRAS[cat.key];                        // e.g. the concrete before/after sliders
+    if (!items.length && !extra) return "";               // empty categories are skipped (their tab is hidden below)
     const projects = [...new Set(items.map(x => x.p.project || ""))];
-    const body = projects.length > 1 || projects[0]
+    const pairs = extra ? extra.content.querySelectorAll(".ba-item").length : 0;
+    const countText = [pairs ? `${pairs} before &amp; after` : "", items.length ? count(items.length) : ""].filter(Boolean).join(" · ");
+    const photosHTML = !items.length ? "" : projects.length > 1 || projects[0]
       ? projects.map(key => {
           const list = items.filter(x => (x.p.project || "") === key);
           return `<div class="gproject" data-project="${esc(key)}">
@@ -1061,8 +1178,9 @@ const CATEGORIES = [
       </div>`;
         }).join("")
       : gridHTML(items, cat);
+    const body = (extra ? extra.innerHTML : "") + photosHTML;
     return `<div class="ggroup" id="cat-${cat.key}" data-cat="${cat.key}">
-      <div class="ggroup-head" data-reveal><h2>${esc(cat.label)}</h2><span class="ggroup-count">${count(items.length)}</span></div>
+      <div class="ggroup-head" data-reveal><h2>${esc(cat.label)}</h2><span class="ggroup-count">${countText}</span></div>
       ${body}
     </div>`;
   }).join("");
@@ -1070,28 +1188,76 @@ const CATEGORIES = [
   /* hide the tab of any category with no photos (it comes back when photos are added to photos.js) */
   $$(".gtabs .filter-btn").forEach(btn => {
     const f = btn.dataset.filter;
-    if (f !== "all" && !PHOTOS.some(p => p.category === f)) btn.hidden = true;
+    if (f !== "all" && !PHOTOS.some(p => p.category === f) && !EXTRAS[f]) btn.hidden = true;
   });
   /* no categories with photos at all: hide the whole tab bar */
   const shownTabs = $$(".gtabs .filter-btn").filter(b => !b.hidden && b.dataset.filter !== "all");
   if (shownTabs.length < 1) $(".gtabs").hidden = true;
 
-  /* ---- Category tabs ---- */
-  let filter = "all";
+  /* ---- Category tabs (role="tablist"; one tabpanel, #ggroups, filtered by the selected tab) ----
+     Arrow keys / Home / End move between tabs and select them. gallery.html#concrete (any
+     category key) opens that tab directly; choosing a tab keeps the address in step. */
+  let filter = "all", fadeTimer = 0;
   const tabsBar = $(".gtabs");
-  $$(".gtabs .filter-btn").forEach(btn => btn.addEventListener("click", () => {
-    if (btn.dataset.filter === filter) return;
+  const tabs = () => $$(".gtabs .filter-btn").filter(b => !b.hidden);
+  const tabFor = key => tabs().find(b => b.dataset.filter === key);
+  const applyFilter = () => $$(".ggroup", wrap).forEach(g => g.hidden = filter !== "all" && g.dataset.cat !== filter);
+  const select = (btn, { instant = false, updateHash = true } = {}) => {
+    if (!btn || btn.dataset.filter === filter) return;
     filter = btn.dataset.filter;
-    $$(".gtabs .filter-btn").forEach(b => b.setAttribute("aria-pressed", b === btn));
+    tabs().forEach(b => { const on = b === btn; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    wrap.setAttribute("aria-labelledby", btn.id);
+    if (updateHash) history.replaceState(null, "", filter === "all" ? location.pathname + location.search : "#" + filter);
+    clearTimeout(fadeTimer);
+    if (instant) { applyFilter(); return; }
     wrap.classList.add("is-fading");
-    setTimeout(() => {
-      $$(".ggroup", wrap).forEach(g => g.hidden = filter !== "all" && g.dataset.cat !== filter);
-      // if the user has scrolled past the top of the grid, bring it back into view under the tabs
-      const top = wrap.getBoundingClientRect().top + scrollY - header.offsetHeight - tabsBar.offsetHeight;
-      if (scrollY > top) scrollTo({ top, behavior: "instant" });
+    fadeTimer = setTimeout(() => {
+      applyFilter();
+      // if the user has scrolled past the top of the grid (or the chosen group), bring it back
+      // into view just under the sticky header + tab bar (scroll-margin-top does the offset)
+      const target = filter === "all" ? wrap : $("#cat-" + filter) || wrap;
+      if (target.getBoundingClientRect().top < header.offsetHeight + tabsBar.offsetHeight) target.scrollIntoView({ block: "start", behavior: "instant" });
       requestAnimationFrame(() => wrap.classList.remove("is-fading"));
     }, 250);
-  }));
+  };
+  tabs().forEach(btn => {
+    btn.addEventListener("click", () => select(btn));
+    btn.addEventListener("keydown", e => {
+      const list = tabs(), i = list.indexOf(btn);
+      const next = { ArrowRight: list[(i + 1) % list.length], ArrowLeft: list[(i - 1 + list.length) % list.length],
+                     Home: list[0], End: list[list.length - 1] }[e.key];
+      if (!next) return;
+      e.preventDefault();
+      next.focus();
+      next.scrollIntoView({ block: "nearest", inline: "nearest" });   // phone: the tab row scrolls sideways
+      select(next);
+    });
+  });
+  /* the real tab bar height feeds the CSS scroll offsets and the sliders' size cap (--gtabs-h) */
+  const setTabsH = () => document.documentElement.style.setProperty("--gtabs-h", tabsBar.offsetHeight + "px");
+  setTabsH();
+  addEventListener("resize", setTabsH, { passive: true });
+
+  /* open the tab named in the address (gallery.html#concrete) and scroll its group to just
+     below the sticky header + tab bar (scroll-margin-top on .ggroup) */
+  const fromHash = () => {
+    const key = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    const btn = tabFor(key);
+    if (!btn) return false;
+    select(btn, { instant: true, updateHash: false });
+    const group = $("#cat-" + key);
+    if (group) requestAnimationFrame(() => group.scrollIntoView({ block: "start", behavior: "instant" }));
+    return true;
+  };
+  if (fromHash()) {
+    // fonts and the slideshow above can still change the layout while the page loads: line up again
+    // once it has, unless the visitor has already scrolled
+    const y = () => scrollY;
+    let settled = null;
+    requestAnimationFrame(() => requestAnimationFrame(() => { settled = y(); }));
+    addEventListener("load", () => { if (settled === null || Math.abs(y() - settled) < 2) fromHash(); }, { once: true });
+  }
+  addEventListener("hashchange", fromHash);
 
   /* ---- Recent Projects slideshow: one row drifting left (photos marked featured in photos.js,
      in their featured order). The track holds the set twice; JS measures one set's real width and
@@ -1290,5 +1456,6 @@ const CATEGORIES = [
 })();
 </script>
 <!-- END NAV DROPDOWN -->
+<script src="ba-slider.js" defer></script>
 </body>
 </html>

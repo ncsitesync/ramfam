@@ -475,6 +475,22 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
 }
+
+/* ===== CTA BAND: compact closing banner (same block in index.html and gallery.html) =====
+   Comes last so it wins over the earlier CTA rules at every breakpoint.
+   ~350px tall on desktop; the photo is positioned so the house stays framed. */
+.cta-band{min-height:0;padding:clamp(44px,6vw,84px) 0}
+.cta-band > img,.cta-band > picture > img{object-position:50% 55%}
+.cta-band h2{font-size:clamp(2rem,1.2rem + 2.2vw,3.5rem);line-height:1.05;margin:0 0 10px}
+.cta-band p{font-size:clamp(.98rem,.94rem + .2vw,1.06rem);line-height:1.55;max-width:520px;margin:0 auto 22px;text-wrap:balance}
+.cta-actions{gap:6px}
+.cta-band .btn{min-height:48px;padding:12px 24px;font-size:.95rem;width:100%;max-width:320px}
+.cta-phone{gap:8px;font-family:var(--sans);font-size:clamp(1.05rem,1rem + .3vw,1.18rem);font-weight:600;letter-spacing:.01em}
+.cta-phone svg{width:20px;height:20px}
+@media (min-width:600px){
+  .cta-actions{flex-direction:row;justify-content:center;gap:28px}
+  .cta-band .btn{width:auto}
+}
 /* ===== NAV DROPDOWN (synced by tools/sync-nav.js; edit it there) ===== */
 /* current page in the nav */
 .menu-overlay a[aria-current="page"],.m-dd-toggle[data-current]{color:var(--gold-light)}
