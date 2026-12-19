@@ -28,7 +28,14 @@ window.RAMFAM_PROJECTS = {
   "custom-home-2": "Custom Home Project",
   // REPLACE: rename this project too (blue-gray ranch home, image2-16 photos)
   "ranch-home": "Ranch Home Project",
+  // REPLACE: rename this project (white farmhouse with metal roof, IMG_7714-7734 photos)
+  "farmhouse-home": "Farmhouse Project",
+  "new-builds": "Homes Under Construction",
   "septic-work": "Septic Work",
+  // Concrete tab groups, shown below the before/after sliders
+  "concrete-driveways": "Driveways",
+  "concrete-slabs": "Slabs",
+  "concrete-crawlspace": "Crawl Space Foundations",
 };
 
 window.RAMFAM_PHOTOS = (function () {
@@ -92,5 +99,33 @@ window.RAMFAM_PHOTOS = (function () {
     p("septic-06", 1200, 1600, "septic", "septic-work", "Open riser on a concrete septic tank lid showing a new effluent filter, with a white PVC inlet pipe", "Tank riser with new effluent filter"),
     p("septic-01", 1200, 1600, "septic", "septic-work", "Looking into a concrete septic tank through the riser opening at a new red-capped effluent filter cartridge", "Effluent filter replacement"),
     p("septic-05", 1200, 1600, "septic", "septic-work", "Graded drain field area marked with caution tape behind a gray two-story home", "Drain field graded and marked"),
+
+    // ---- Added 12/7/2026 (originals in _originals/incoming-2026-12-07; files in category subfolders) ----
+    // Custom Homes · Farmhouse Project
+    p("homes/farmhouse-front-01", 1600, 1067, "homes", "farmhouse-home", "New white farmhouse-style custom home with a bronze metal roof and a wraparound porch on wood posts, set on a wide lawn in Eastern North Carolina", "Front of the new farmhouse"),
+    p("homes/farmhouse-front-angle-01", 1600, 1067, "homes", "farmhouse-home", "Corner view of a white board-and-batten farmhouse with a metal roof, a gabled dormer and a long covered porch with stained wood posts", "Corner view with the covered porch"),
+    p("homes/farmhouse-front-porch-01", 1600, 1067, "homes", "farmhouse-home", "Long covered front porch on a new farmhouse, with stained wood posts, wood front doors and white board-and-batten siding", "Covered front porch"),
+    p("homes/farmhouse-breezeway-01", 1600, 1067, "homes", "farmhouse-home", "Open breezeway with stained wood posts under a metal roof, connecting the main house to the garage wing", "Breezeway to the garage wing"),
+    p("homes/farmhouse-side-gable-01", 1067, 1600, "homes", "farmhouse-home", "Gable end of a white board-and-batten farmhouse with a standing-seam metal roof under a blue sky", "Gable end and metal roof"),
+    p("homes/farmhouse-side-porch-01", 1067, 1600, "homes", "farmhouse-home", "Side of a new farmhouse with board-and-batten siding and a covered porch with wood posts along the garage wing", "Side porch along the garage wing"),
+    // Custom Homes · Homes Under Construction
+    p("homes/new-build-floor-framing-01", 480, 640, "homes", "new-builds", "Floor framing going up on a brick crawlspace foundation, with lumber stacked in front", "Floor framing on a brick foundation"),
+    p("homes/new-build-framing-01", 428, 640, "homes", "new-builds", "Wall framing rising behind a freshly poured concrete slab on a new home build", "Wall framing behind a new slab"),
+
+    // Concrete · Driveways, Slabs, Crawl Space Foundations (below the before/after sliders)
+    p("concrete/concrete-driveway-sidewalk-01", 480, 640, "concrete", "concrete-driveways", "Finished concrete driveway with control joints curving into a new sidewalk at a home in Eastern North Carolina", "Driveway and sidewalk"),
+    p("concrete/concrete-sidewalk-01", 480, 640, "concrete", "concrete-driveways", "New concrete sidewalk with crisp control joints wrapping around the front of a white home under construction", "Front walkway"),
+    p("concrete/concrete-stamped-porch-01", 1600, 1067, "concrete", "concrete-slabs", "Stamped concrete porch floor with a gray wood-plank pattern along white board-and-batten siding", "Stamped wood-plank porch"),
+    p("concrete/concrete-slab-pour-02", 1600, 1067, "concrete", "concrete-slabs", "Long freshly poured concrete slab with wood forms, set in a cleared lot with tall pines behind", "Freshly poured slab"),
+    p("concrete/concrete-slab-pour-01", 1067, 1600, "concrete", "concrete-slabs", "Edge of a new concrete slab with wood form boards and stakes, beside a gravel base", "Slab edge and forms"),
+    p("concrete/concrete-slab-brick-foundation-01", 480, 640, "concrete", "concrete-slabs", "Concrete slab on a new brick foundation with stacked bricks and fresh fill dirt, at sunset", "Slab on a brick foundation"),
+    p("concrete/concrete-slab-brick-foundation-02", 480, 640, "concrete", "concrete-slabs", "New brick stem-wall foundation with a poured concrete slab under a streaky evening sky", "Brick stem wall and slab"),
+    p("concrete/concrete-block-foundation-01", 1600, 900, "concrete", "concrete-crawlspace", "Concrete block foundation laid out on a cleared lot, seen from above, with tree line behind", "Block foundation layout"),
+    p("concrete/concrete-block-foundation-02", 480, 640, "concrete", "concrete-crawlspace", "Concrete block foundation wall with a brick veneer course going up on a residential lot", "Block foundation wall"),
+
+    // Septic · Septic Work
+    p("septic/septic-tank-install-01", 367, 640, "septic", "septic-work", "Precast concrete septic tank set in a fresh excavation beside a new brick home", "New septic tank set"),
+    p("septic/septic-tank-install-02", 367, 640, "septic", "septic-work", "Concrete septic tank in its excavation with a laser level set up to check grade", "Checking grade on a new tank"),
+    p("septic/septic-drain-field-01", 370, 640, "septic", "septic-work", "Long drain field trench lined with black plastic chambers, with a mini excavator at the far end", "Drain field chambers"),
   ];
 })();

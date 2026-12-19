@@ -1,3 +1,6 @@
 _originals/
 # design reference only (named dream-homes-ref.png; Windows saved it as .png.jpeg)
 dream-homes-ref.png*
+
+# photos that are not for the website
+images/gallery/_unsorted/

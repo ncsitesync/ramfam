@@ -619,6 +619,11 @@ main > section[id], main > section{scroll-margin-top:var(--header-h)}   /* nav l
 .gproject-head{display:flex;align-items:baseline;gap:12px;margin:0 0 10px}
 .gproject-head h3{font-size:clamp(1.15rem,1.05rem + .35vw,1.35rem);margin:0}
 .gcard picture{display:contents}
+/* empty category: "More projects coming soon" (same placeholder style as the service pages) */
+.photo-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;text-align:center;background:var(--warm);border:2px dashed var(--gold);color:var(--muted);font-size:.86rem;line-height:1.4;border-radius:6px}
+.photo-ph strong{font-family:var(--serif);font-size:1.3rem;color:var(--charcoal)}
+.gsoon{min-height:clamp(180px,30vh,280px);padding:var(--s-6) var(--s-5);font-size:.95rem}
+.gsoon strong{font-size:clamp(1.35rem,1.2rem + .5vw,1.7rem)}
 
 /* Recent Projects slideshow at the top of the page (built from the featured photos in photos.js) */
 .recent{padding:clamp(18px,2.6vw,30px) 0 clamp(6px,1vw,12px)}
@@ -930,7 +935,8 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
       </div>
     </div>
   </div>
-  <!-- The grids below are built from photos.js. Tabs for categories with no photos are hidden automatically.
+  <!-- The grids below are built from photos.js. A category with no photos keeps its tab and shows
+       "More projects coming soon" (it is left out of the All view).
        A <template data-cat-extra="key"> adds extra content (and shows that tab) for a category. -->
   <div class="wrap ggroups" id="ggroups" role="tabpanel" aria-labelledby="tab-all" tabindex="-1"></div>
 </section>
@@ -1165,7 +1171,12 @@ const CATEGORIES = [
   wrap.innerHTML = CATEGORIES.map(cat => {
     const items = PHOTOS.map((p, i) => ({ p, i })).filter(x => x.p.category === cat.key);
     const extra = EXTRAS[cat.key];                        // e.g. the concrete before/after sliders
-    if (!items.length && !extra) return "";               // empty categories are skipped (their tab is hidden below)
+    // a category with nothing yet keeps its tab and shows a short "coming soon" note there
+    // (it is left out of the "All" view)
+    if (!items.length && !extra) return `<div class="ggroup" id="cat-${cat.key}" data-cat="${cat.key}" data-empty hidden>
+      <div class="ggroup-head"><h2>${esc(cat.label)}</h2></div>
+      <div class="photo-ph gsoon"><strong>More projects coming soon</strong>We&rsquo;re photographing recent ${esc(cat.label.toLowerCase())} work. Check back shortly.</div>
+    </div>`;
     const projects = [...new Set(items.map(x => x.p.project || ""))];
     const pairs = extra ? extra.content.querySelectorAll(".ba-item").length : 0;
     const countText = [pairs ? `${pairs} before &amp; after` : "", items.length ? count(items.length) : ""].filter(Boolean).join(" · ");
@@ -1185,14 +1196,9 @@ const CATEGORIES = [
     </div>`;
   }).join("");
 
-  /* hide the tab of any category with no photos (it comes back when photos are added to photos.js) */
-  $$(".gtabs .filter-btn").forEach(btn => {
-    const f = btn.dataset.filter;
-    if (f !== "all" && !PHOTOS.some(p => p.category === f) && !EXTRAS[f]) btn.hidden = true;
-  });
   /* no categories with photos at all: hide the whole tab bar */
-  const shownTabs = $$(".gtabs .filter-btn").filter(b => !b.hidden && b.dataset.filter !== "all");
-  if (shownTabs.length < 1) $(".gtabs").hidden = true;
+  const hasContent = f => PHOTOS.some(p => p.category === f) || !!EXTRAS[f];
+  if (!CATEGORIES.some(c => hasContent(c.key))) $(".gtabs").hidden = true;
 
   /* ---- Category tabs (role="tablist"; one tabpanel, #ggroups, filtered by the selected tab) ----
      Arrow keys / Home / End move between tabs and select them. gallery.html#concrete (any
@@ -1201,7 +1207,8 @@ const CATEGORIES = [
   const tabsBar = $(".gtabs");
   const tabs = () => $$(".gtabs .filter-btn").filter(b => !b.hidden);
   const tabFor = key => tabs().find(b => b.dataset.filter === key);
-  const applyFilter = () => $$(".ggroup", wrap).forEach(g => g.hidden = filter !== "all" && g.dataset.cat !== filter);
+  const applyFilter = () => $$(".ggroup", wrap).forEach(g =>
+    g.hidden = filter === "all" ? g.hasAttribute("data-empty") : g.dataset.cat !== filter);
   const select = (btn, { instant = false, updateHash = true } = {}) => {
     if (!btn || btn.dataset.filter === filter) return;
     filter = btn.dataset.filter;
