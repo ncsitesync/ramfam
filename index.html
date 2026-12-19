@@ -294,6 +294,23 @@ p{margin:0 0 1em}
 .social svg{width:20px;height:20px}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:var(--s-5);font-size:.85rem;display:flex;flex-direction:column;gap:var(--s-2)}
 
+/* ================= REVIEWS (home) ================= */
+.home-reviews{background:var(--warm)}
+.home-reviews .section-head{max-width:680px;margin:0 auto clamp(28px,4vw,48px);text-align:center}
+.home-reviews .eyebrow{justify-content:center}
+.home-reviews .eyebrow::after{content:"";width:32px;height:2px;background:var(--gold);flex:none}
+.home-reviews h2{margin:0}
+.reviews{display:grid;gap:var(--s-5);max-width:1040px;margin-inline:auto}
+.review{background:#fff;border-radius:var(--radius);padding:var(--s-6) var(--s-5);margin:0;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);border-top:3px solid var(--gold)}
+.review blockquote{margin:0 0 var(--s-5);font-family:var(--serif);font-size:clamp(1.25rem,1.15rem + .4vw,1.5rem);line-height:1.4;color:var(--charcoal);flex:1}
+.review figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:var(--s-2) var(--s-4);padding-top:var(--s-4);border-top:1px solid var(--line)}
+.review figcaption strong{color:var(--charcoal);font-size:1rem}
+.review-source{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
+@media (min-width:768px){
+  .reviews{grid-template-columns:repeat(2,1fr);gap:var(--s-6)}
+  .review{padding:var(--s-7) var(--s-6)}
+}
+
 /* ================= ≥600px ================= */
 @media (min-width:600px){
   .cta-actions{flex-direction:row;justify-content:center;gap:28px}
@@ -715,7 +732,27 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
   </div>
 </section>
 
-<!-- ================= 4. CTA BAND ================= -->
+<!-- ================= 4. REVIEWS ================= -->
+<section class="section home-reviews" id="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Reviews</p>
+      <h2 id="reviews-title">What Our Clients Say</h2>
+    </div>
+    <div class="reviews">
+      <figure class="review" data-reveal>
+        <blockquote>"Eddie and his crew did an amazing job. Professional, courteous and respectful. Would recommend then to anyone."</blockquote>
+        <figcaption><strong>Steve A.</strong><span class="review-source">Google Review</span></figcaption>
+      </figure>
+      <figure class="review" data-reveal>
+        <blockquote>"Eddie and his crew delivered outstanding results from start to finish. They showed up on time every day, communicated clearly, and kept the job site clean and organized. It's rare to find a team that works with efficiency while still maintaining high-quality. Great people to work with. Exactly what you want from a local crew! I'd gladly hire them again for future projects."</blockquote>
+        <figcaption><strong>Jamie H.</strong><span class="review-source">Google Review</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. CTA BAND ================= -->
 <section class="cta-band" aria-labelledby="cta-title">
   <!-- Real photo: Havelock, NC project (decorative background) -->
   <picture>
@@ -734,7 +771,7 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
 
 </main>
 
-<!-- ================= 5. FOOTER ================= -->
+<!-- ================= 6. FOOTER ================= -->
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
