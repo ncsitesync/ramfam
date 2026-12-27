@@ -5,7 +5,8 @@
   RAMFAM BUILDERS: CONTACT PAGE
   -----------------------------
   Contact info + the 4-step "Request a Free Estimate" form (moved here from the home page).
-  FORM ENDPOINT: set SITE_CONFIG.formEndpoint in the script at the bottom (empty = nothing is sent).
+  FORM ENDPOINT: the form saves to a Google Sheet through Apps Script. Set SITE_CONFIG.formEndpoint in the
+  script at the bottom to the Apps Script web app URL (empty = nothing is sent).
   Service pages link here as contact.html?service=Concrete to pre-select that service.
   Header nav, phone menu and footer links are synced by tools/sync-nav.js.
 -->
@@ -961,8 +962,9 @@ main > section{overflow-x:clip}   /* side-slide reveals can never cause sideways
         </div>
       </div>
       <!--
-        FORM ENDPOINT: set SITE_CONFIG.formEndpoint in the script below to your form service URL,
-        e.g. Formspree "https://formspree.io/f/xxxxxxx", Basin, Getform, or a Vercel function "/api/estimate".
+        FORM ENDPOINT: the form saves to a Google Sheet through Apps Script. Set SITE_CONFIG.formEndpoint
+        in the script below to the Apps Script web app URL (https://script.google.com/macros/s/.../exec).
+        Apps Script answers 200 even when saving fails, so the reply's JSON must say {"ok": true}.
         While it's empty, the form validates and shows the thank-you screen but DOES NOT send data anywhere.
         One step shows at a time, but it's still one <form>: every step's fields (including the hidden
         inputs the tiles fill in) are posted together as FormData. No file upload: add one only if the
@@ -1152,7 +1154,7 @@ const SITE_CONFIG = {
   license:      "NC General Contractor License #104768",
   facebook:     "#facebook",               // REPLACE: https://facebook.com/yourpage
   instagram:    "https://www.instagram.com/ramfambuilders/",
-  formEndpoint: ""                         // REPLACE: e.g. "https://formspree.io/f/xxxxxxx" (empty = nothing is sent)
+  formEndpoint: ""                         // REPLACE: Apps Script web app URL that saves to the Google Sheet (empty = nothing is sent)
 };
 
 /* ===================== no edits needed below ===================== */
@@ -1332,7 +1334,8 @@ const SITE_CONFIG = {
     try {
       if (C.formEndpoint) {
         const res = await fetch(C.formEndpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-        if (!res.ok) throw new Error("Request failed");
+        const out = res.ok ? await res.json() : null;
+        if (!out || out.ok !== true) throw new Error("Request failed");
       }
       $("[data-first-name]", card).textContent = F.name.value.trim().split(/\s+/)[0];
       card.classList.add("sent");
